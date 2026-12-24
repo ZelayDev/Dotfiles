@@ -1,0 +1,14 @@
+{
+  "name": "violet",
+  "bg": "#18161f",
+  "surface": "#22243b",
+  "panel": "#2e2a45",
+  "border": "#39315a",
+  "muted": "#39315a",
+  "accent": "#5a4f8a",
+  "accent-bright": "#a99fd6",
+  "text": "#c9c2ea",
+  "success": "#7a9e8a",
+  "warning": "#b89a9a",
+  "error": "#b56a8a"
+}

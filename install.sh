@@ -12,8 +12,7 @@ sudo reflector --latest 20 --sort rate --save /etc/pacman.d/mirrorlist
 sudo pacman -Syy
 
 # ---------- 2. Base ----------
-sudo pacman -S --needed --noconfirm base-devel git
-sudo pacman -S --needed --noconfirm hyprland sddm
+sudo pacman -S --needed --noconfirm base-devel git hyprland sddm jq
 
 # ---------- 3. Paru ----------
 if ! command -v paru &>/dev/null; then
@@ -28,16 +27,23 @@ fi
 paru -Syu --noconfirm
 
 # ---------- 4. Packages ----------
+# Programs
 paru -S --needed --noconfirm \
-    kitty yazi firefox libreoffice-fresh qbittorrent betterbird \
-    obsidian kolourpaint localsend-bin telegram-desktop cliphist tree lazygit
+    kitty firefox libreoffice-fresh qbittorrent betterbird \
+    obsidian kolourpaint localsend-bin telegram-desktop cliphist
 
+# ZSH
 paru -S --needed --noconfirm \
     zsh zsh-autosuggestions zsh-syntax-highlighting zsh-completions \
     zsh-theme-powerlevel10k
 
+# Terminal
 paru -S --needed --noconfirm \
-    stow quickshell-git github-cli swaync wl-clipboard wtype translate-shell \
+	lazygit yazi pastel tree
+
+# Other
+paru -S --needed --noconfirm \
+    stow quickshell-git github-cli swaync libnotify wl-clipboard wtype translate-shell \
     ttf-jetbrains-mono-nerd inter-font awww
 
 # ---------- 5. Apply dotfiles ----------

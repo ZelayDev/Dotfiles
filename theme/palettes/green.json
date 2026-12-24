@@ -1,0 +1,14 @@
+{
+  "name": "green",
+  "bg": "#141c1e",
+  "surface": "#1f3439",
+  "panel": "#263f45",
+  "border": "#3a5a60",
+  "muted": "#3a5a60",
+  "accent": "#5e9e94",
+  "accent-bright": "#8fd3c1",
+  "text": "#b8e6d9",
+  "success": "#7aa87a",
+  "warning": "#b89a7a",
+  "error": "#b56a7a"
+}
