@@ -14,7 +14,7 @@ hl.config
 					colors =
 					{
 						"rgba(fcb045ee)",
-                        "rgba(fd1d1dee)",
+						"rgba(fd1d1dee)",
 						"rgba(833ab4ee)"
 					},
 					angle = 20
