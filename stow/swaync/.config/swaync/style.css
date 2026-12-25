@@ -1,21 +1,20 @@
-@define-color bg #141c1e;
-@define-color surface #1f3439;
-@define-color panel #263f45;
-@define-color border #3a5a60;
-@define-color muted #3a5a60;
-@define-color accent #5e9e94;
-@define-color accent_bright #8fd3c1;
-@define-color text #b8e6d9;
-@define-color success #7aa87a;
-@define-color warning #b89a7a;
-@define-color error #b56a7a;
+@define-color bg #18161f;
+@define-color surface #22243b;
+@define-color panel #2e2a45;
+@define-color border #39315a;
+@define-color muted #39315a;
+@define-color accent #5a4f8a;
+@define-color accent_bright #a99fd6;
+@define-color text #c9c2ea;
+@define-color success #7a9e8a;
+@define-color warning #b89a9a;
+@define-color error #b56a8a;
 
 * {
   font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
   font-size: 14px;
 }
 
-/* Убираем фон у подложки уведомлений */
 notificationwindow,
 blankwindow {
   background: transparent;
@@ -34,8 +33,8 @@ blankwindow {
   background:
     linear-gradient(
       135deg,
-      alpha(@accent, 0.15),
-      alpha(@accent_bright, 0.15)
+      alpha(@accent_bright, 0.15),
+      alpha(@accent, 0.15)
     ),
     alpha(@surface, 0.75);
   backdrop-filter: blur(12px);

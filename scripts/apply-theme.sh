@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-THEME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DOTFILES="$(cd "$THEME_DIR/.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOTFILES="$(cd "$SCRIPT_DIR/.." && pwd)"
+THEME_DIR="$DOTFILES/theme"
 PALETTE="${1:-green}"
 PALETTE_FILE="$THEME_DIR/palettes/$PALETTE.json"
 
@@ -36,4 +37,11 @@ render() {
 render "$THEME_DIR/templates/kitty-theme.tmpl" \
        "$DOTFILES/stow/kitty/.config/kitty/colors-theme.conf"
 
+# swaync
+render "$THEME_DIR/templates/swaync.css.tmpl" \
+       "$DOTFILES/stow/swaync/.config/swaync/style.css"
+
 echo "Theme '$PALETTE' applied. Run ./update.sh to relink."
+
+pkill swaync 2>/dev/null || true
+setsid swaync >/dev/null 2>&1 &
