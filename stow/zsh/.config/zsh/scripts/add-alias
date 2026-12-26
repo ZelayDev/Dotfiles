@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ALIASES_FILE="${ALIASES_FILE:-$HOME/.config/zsh/aliases.zsh}"
+
+die() { echo "Error: $*" >&2; exit 1; }
+
+# --- Argument validation ---
+if [[ $# -eq 0 ]]; then
+    usage
+    exit 1
+fi
+
+if [[ "$1" == "-h" || "$1" == "--help" ]]; then
+    usage
+    exit 0
+fi
+
+if [[ $# -lt 2 ]]; then
+    die "at least 2 arguments required: <name> <command>"
+fi
+
+name="$1"
+shift
+cmd="$*"
+
+# --- Validate alias name ---
+if [[ -z "$name" ]]; then
+    die "alias name cannot be empty"
+fi
+
+if [[ ! "$name" =~ ^[A-Za-z_][A-Za-z0-9_-]*$ ]]; then
+    die "invalid alias name: '$name' (allowed: letters, digits, _ and -, must not start with a digit or -)"
+fi
+
+# --- Validate command ---
+if [[ -z "${cmd// /}" ]]; then
+    die "command cannot be empty"
+fi
+
+# --- Ensure target file exists ---
+mkdir -p "$(dirname "$ALIASES_FILE")"
+[[ -f "$ALIASES_FILE" ]] || : > "$ALIASES_FILE"
+
+# --- Check for an existing alias with the same name ---
+if grep -qE "^[[:space:]]*alias[[:space:]]+${name}=" "$ALIASES_FILE"; then
+    die "alias '$name' already exists in $ALIASES_FILE"
+fi
+
+# --- Escape single quotes in the command ---
+escaped_cmd="${cmd//\'/\'\\\'\'}"
+
+# --- Append the alias definition ---
+printf "alias %s='%s'\n" "$name" "$escaped_cmd" >> "$ALIASES_FILE"
+
+alias "$name=$cmd"

@@ -1,21 +1,28 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
+# ── Powerlevel10k instant prompt ─────────────────────────────
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# ── Environment ──────────────────────────────────────────────
 export ZSH="$HOME/.oh-my-zsh"
 export PATH="$HOME/Scripts:$PATH"
+export PATH="$HOME/.config/zsh/scripts:$PATH"
+export TABS=4
 
+# ── Oh My Zsh ────────────────────────────────────────────────
 ZSH_THEME="powerlevel10k/powerlevel10k"
+
 plugins=(
     git
     zsh-syntax-highlighting
     zsh-autosuggestions
 )
 
-ZSH_AUTOSUGGEST_ACCEPT_WIDGETS+=( expand-or-complete )
+source "$HOME/.config/zsh/aliases.zsh"
+source $ZSH/oh-my-zsh.sh
+
+# ── Autosuggestions / ZLE ────────────────────────────────────
+ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=( end-of-line expand-or-complete )
 
 _autosuggest_expand_or_complete() {
   if [[ -n $POSTDISPLAY ]]; then
@@ -24,18 +31,13 @@ _autosuggest_expand_or_complete() {
     zle expand-or-complete
   fi
 }
+
 zle -N _autosuggest_expand_or_complete
-bindkey '^I' _autosuggest_expand_or_complete
-
-source $ZSH/oh-my-zsh.sh
-
-setopt localoptions
 
 bindkey '^H' backward-kill-word
-bindkey '^I' autosuggest-accept
+bindkey '^I' _autosuggest_expand_or_complete
 
-TABS=4
-
+# ── Powerlevel10k config ─────────────────────────────────────
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 #If you come from bash you might have to change your $PATH.
